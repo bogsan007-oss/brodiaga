@@ -1,4 +1,4 @@
-console.log("watch.js загружен (v4)");
+console.log("watch.js загружен (v5)");
 
 /* ============================
    КЛЮЧИ
@@ -7,15 +7,9 @@ let apiKey = window.apiKey;
 let playlistId = window.playlistId;
 
 /* ============================
-   УНИВЕРСАЛЬНОЕ ОПРЕДЕЛЕНИЕ ID ВИДЕО
+   ОПРЕДЕЛЕНИЕ ID ВИДЕО (ТОЛЬКО ИЗ ПУТИ /watch/<id>.html)
 ============================ */
 function getVideoId() {
-    // 1. Пробуем из ?id= (старые ссылки watch.html?id=...)
-    const urlParams = new URLSearchParams(window.location.search);
-    const idFromQuery = urlParams.get("id");
-    if (idFromQuery) return idFromQuery;
-
-    // 2. Берём из пути (новые ссылки watch/-PSOErrbDM4.html)
     const match = window.location.pathname.match(/\/watch\/([^\/]+)\.html$/);
     if (match) return match[1];
 
